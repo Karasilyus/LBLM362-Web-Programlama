@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body>
+    <form action="">
+    <div>
+        <h2>Sayı 1 : <input type="number" name="sayi1" id="sayi1"></h2>
+        <h2>Sayı 2 : <input type="number" name="sayi2" id="sayi2"></h2>
+    </div>
+    <div>
+        <h2>İşlem : 
+            <select name="islem" id="islem">
+                <option value="toplama">Toplama</option>
+                <option value="cikarma">Çıkarma</option>
+                <option value="carpma">Çarpma</option>
+                <option value="bolme">Bölme</option>
+            </select> 
+            <button onclick="hesapla()" type="button" id="hesaplama">Hesapla</button>
+        </h2>
+    </div>
+</form>
+
+
+<script>
+    
+function hesapla() {
+    
+    let sayi1 = parseFloat(document.getElementById("sayi1").value);
+    let sayi2 = parseFloat(document.getElementById("sayi2").value);
+    let islem = document.getElementById("islem").value;
+    
+    let sonuc; 
+
+    
+    if (islem === "toplama") {
+        sonuc = sayi1 + sayi2;
+    } else if (islem === "cikarma") {
+        sonuc = sayi1 - sayi2;
+    } else if (islem === "carpma") {  
+        sonuc = sayi1 * sayi2;
+    } else if (islem === "bolme") {
+        
+        if (sayi2 === 0) {
+            alert("Bir sayı 0'a bölünemez!");
+            return; 
+        }
+        sonuc = sayi1 / sayi2;
+    }
+
+    
+    window.alert("İşlemin Sonucu: " + sonuc);
+}
+</script>
+
+
+     
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
