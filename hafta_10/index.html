@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div>
+      <h1>yazi</h1>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+      <p>lorem ipsum dolor sit amet.</p>
+    </div>
+
+    <div>
+      <ol>
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+      </ol>
+    </div>
+    
+
+    <script>
+      const paragraphs = document.querySelectorAll("p");
+      paragraphs.forEach((p) => {
+        const h1 = document.createElement("h1");
+        h1.textContent = p.textContent;
+        p.replaceWith(h1);
+      });
+    </script>
+
+    <script>
+      const metin = document.querySelectorAll("li");
+      metin.forEach((li) => {
+        const span = document.createElement("span");
+        span.textContent = li.textContent;
+        li.replaceWith(span);
+      });
+    </script>
+
+    <script>
+      const paraf = document.querySelectorAll("h1");
+      paraf.forEach((p) => {
+        const h1 = document.createElement("p");
+        h1.textContent = " paragraf : " + p.textContent;
+        p.replaceWith(h1);
+      });
+    </script>
+
+     <script>
+      const div = document.querySelectorAll("div");
+      div.forEach((degisim) => {
+        const section = document.createElement("section");
+        section.innerHTML =degisim.innerHTML;
+        degisim.replaceWith(section);
+      });
+    </script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

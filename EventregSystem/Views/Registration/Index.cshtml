@@ -1,0 +1,30 @@
+@model List<EventregSystem.Models.Registration>
+
+<a asp-controller="Registration" asp-action="Create">Yeni Kayıt</a>
+<a asp-controller="Event" asp-action="Index">Etkinlik Sayfası</a>
+<a asp-controller="Participant" asp-action="Index">Katılımcı Sayfası</a>
+
+<h2>Kayıtlar</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Etkinlik Adı</th>
+            <th>Katılımcı Adı</th>
+            <th>Kayıt Tarihi</th>
+            <th>Aksiyonlar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Event.EventName</td>
+                <td>@item.Participant.FullName</td>
+                <td>@item.RegistrationDate.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <a asp-controller="Registration" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>    

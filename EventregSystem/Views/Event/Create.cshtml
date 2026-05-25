@@ -1,0 +1,21 @@
+@model EventregSystem.Models.Event
+
+<h2>Yeni Etkinlik Oluştur</h2>
+<div asp-validation-summary="All" class="text-danger"></div>
+<form asp-controller="Event" asp-action="Create" method="post">
+    
+    <label for="">Etkinlik Adı</label>
+    <input type="text" name="EventName" class="form-control" />
+    <label for="">Konum</label>
+    <input type="text" name="Location" class="form-control" />
+    <label for="">Tarih</label>
+    <input type="date" name="EventDate" class="form-control" />
+    <label for="">Kapasite</label>
+    <input type="number" name="Capacity" class="form-control" />
+
+
+    <button type="submit" class="btn btn-primary mt-3">Oluştur</button>
+
+    <a asp-controller="Event" asp-action="Index" class="btn btn-secondary mt-3">Geri Dön</a>
+
+</form>

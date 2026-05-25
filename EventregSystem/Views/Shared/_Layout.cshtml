@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EventregSystem</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EventregSystem.styles.css" asp-append-version="true" />
+    <style>
+        .nav-link {
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #6b7280;
+            text-decoration: none;
+        }
+        .nav-link:hover { background: #f3f4f6; color: #111; }
+        .nav-link.active { background: #f3f4f6; color: #111; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <nav style="background: white; border-bottom: 1px solid #e5e7eb; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 56px;">
+        
+        <a asp-controller="Event" asp-action="Index" style="font-size: 15px; font-weight: 500; text-decoration: none; color: #111; display: flex; align-items: center; gap: 8px;">
+            🗓 EventReg
+        </a>
+
+        <div style="display: flex; gap: 4px;">
+            <a asp-controller="Event" asp-action="Index"
+               class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Event" ? "active" : "")">
+                Etkinlikler
+            </a>
+            <a asp-controller="Participant" asp-action="Index"
+               class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Participant" ? "active" : "")">
+                Katılımcılar
+            </a>
+            <a asp-controller="Registration" asp-action="Index"
+               class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Registration" ? "active" : "")">
+                Kayıtlar
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()  
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> 
+</body>
+</html>

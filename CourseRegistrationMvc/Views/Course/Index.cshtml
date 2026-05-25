@@ -1,0 +1,35 @@
+@model IEnumerable<CourseRegistrationMvc.Models.CourseModel>
+
+@{
+    ViewData["Title"] = "Mevcut Dersler";
+}
+
+<div class="container mt-4">
+    <h2>Mevcut Dersler</h2>
+
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Ders Kodu</th>
+                <th>Ders Adı</th>
+                <th>Öğretim Elemanı</th>
+                <th>Kapasite</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var course in Model)
+            {
+                <tr>
+                    <td>@course.CourseId</td>
+                    <td>@course.CourseName</td>
+                    <td>@course.Instructor</td>
+                    <td>@course.Capacity</td>
+                    <td>
+                        <a asp-action="Register" class="btn btn-primary btn-sm">Kayıt Ol</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

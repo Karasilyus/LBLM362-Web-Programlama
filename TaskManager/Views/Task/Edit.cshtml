@@ -1,0 +1,24 @@
+@model TaskManager.Models.TaskItem
+
+<form asp-controller="Task" asp-action="Edit" method="POST">
+
+    <input type="hidden" asp-for="Id" />
+    
+    <label>Title:</label>
+    <input asp-for="Title" />
+    <br>
+    <label>Description:</label>
+    <textarea asp-for="Description"></textarea>
+
+    <br>
+    <label>DueDate:</label>
+    <input asp-for="DueDate" type="date" />
+   
+    <br>
+    <label>IsCompleted:</label>
+    <input asp-for="IsCompleted" type="checkbox" />
+
+    <br>
+    <button type="submit">Update</button>
+</form>
+<a asp-controller="Task" asp-action="Index">Back to List</a>

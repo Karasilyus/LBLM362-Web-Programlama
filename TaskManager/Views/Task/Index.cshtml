@@ -1,0 +1,28 @@
+@model List<TaskManager.Models.TaskItem>
+
+<h2>Task List</h2>
+<br>
+ <a asp-controller="Task" asp-action="Create" >Add New Task</a>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var task in Model)
+    {
+        <tr>
+            <td>@task.Title</td>
+            <td>@task.DueDate</td> 
+            <td>
+                @(task.IsCompleted ? "Completed" : "Pending")   
+            </td>
+            <td>
+                <a asp-controller="Task" asp-action="Details" asp-route-id="@task.Id">Details</a> |
+                <a asp-controller="Task" asp-action="Edit" asp-route-id="@task.Id">Edit</a> |
+                <a asp-controller="Task" asp-action="Delete" asp-route-id="@task.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,10 @@
+@model EventregSystem.Models.Event
+
+<h2>Etkinlik Detayları</h2>
+<div>
+    <h3>@Model.EventName</h3>
+    <p><strong>Konum:</strong> @Model.Location</p>
+    <p><strong>Tarih:</strong> @Model.EventDate.ToString("dd/MM/yyyy")</p>
+    <p><strong>Kapasite:</strong> @Model.Capacity</p>
+</div>
+<a asp-controller="Event" asp-action="Index" class="btn btn-secondary mt-3">Geri Dön</a>

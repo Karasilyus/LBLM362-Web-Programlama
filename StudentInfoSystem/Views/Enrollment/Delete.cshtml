@@ -1,0 +1,41 @@
+@model StudentInfoSystem.Models.Enrollment
+
+<h2>Delete Enrollment</h2>
+<p>Are you sure you want to delete this enrollment?</p>
+
+<div class="container mt-3">
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Student:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.Student?.FullName
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Course:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.Course?.CourseName
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Grade:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.Grade
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<form asp-controller="Enrollment" asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Delete Enrollment</button> |
+    <a asp-controller="Enrollment" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaman Makinesi - Stand Yazısı</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Fredoka+One&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    gap: 40px;
+  }
+
+  .hint {
+    color: rgba(255,255,255,0.4);
+    font-family: sans-serif;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  /* ===================== BANNER ===================== */
+  .banner {
+    width: 1200px;
+    height: 340px;
+    background: #04010f;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 0 60px rgba(0,180,255,0.25), 0 0 120px rgba(100,0,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+  }
+
+  /* --- BG effects --- */
+  .bg-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 5%  10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px   1px  at 15% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(2px   2px  at 25% 25%, rgba(180,220,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px   1px  at 35% 65%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px   1px  at 60% 75%, rgba(200,180,255,0.6) 0%, transparent 100%),
+      radial-gradient(2px   2px  at 72% 30%, rgba(180,240,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px   1px  at 82% 55%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 90% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px   1px  at 96% 85%, rgba(255,255,255,0.6) 0%, transparent 100%);
+  }
+
+  .bg-glow-left {
+    position: absolute;
+    left: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0,180,255,0.18) 0%, transparent 70%);
+  }
+
+  .bg-glow-center {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%,-50%);
+    width: 500px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(120,0,255,0.08) 0%, transparent 70%);
+  }
+
+  .bg-glow-right {
+    position: absolute;
+    right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(180,0,255,0.12) 0%, transparent 70%);
+  }
+
+  /* bottom grid */
+  .bg-grid {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background-image:
+      linear-gradient(rgba(0,180,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,255,0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+  }
+
+  /* horizontal line accent */
+  .h-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(0,200,255,0.25) 20%, rgba(180,100,255,0.25) 80%, transparent 100%);
+  }
+  .h-line.top    { top: 52px; }
+  .h-line.bottom { bottom: 52px; }
+
+  /* corner decorations */
+  .corner {
+    position: absolute;
+    width: 36px; height: 36px;
+    border-color: rgba(0,200,255,0.45);
+    border-style: solid;
+  }
+  .corner.tl { top: 18px; left: 18px;  border-width: 2px 0 0 2px; }
+  .corner.tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
+  .corner.bl { bottom: 18px; left: 18px;  border-width: 0 0 2px 2px; }
+  .corner.br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
+
+  /* ---- LEFT ROBOT ---- */
+  .robot-wrap {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .robot-svg {
+    width: 120px;
+    filter: drop-shadow(0 0 18px rgba(0,200,255,0.55));
+  }
+
+  .robot-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(0,200,255,0.6);
+  }
+
+  /* ---- CENTER TEXT ---- */
+  .center-content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+  }
+
+  .top-eyebrow {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: rgba(0,200,255,0.65);
+    margin-bottom: 8px;
+  }
+
+  .main-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: 2px;
+  }
+
+  .title-line1 {
+    font-size: 72px;
+    background: linear-gradient(135deg, #00d4ff 0%, #ffffff 45%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(0,200,255,0.3));
+  }
+
+  .title-line2 {
+    font-size: 42px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 10px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .tagline {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tagline-dot {
+    width: 4px; height: 4px;
+    background: rgba(0,200,255,0.5);
+    border-radius: 50%;
+  }
+
+  .tagline-text {
+    font-family: 'Fredoka One', 'Nunito', sans-serif;
+    font-size: 19px;
+    color: rgba(255,220,100,0.9);
+    letter-spacing: 0.5px;
+  }
+
+  .era-chips {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 5px 14px;
+  }
+
+  .chip-emoji { font-size: 15px; }
+  .chip-text {
+    font-family: 'Fredoka One', 'Nunito', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* ---- RIGHT PANEL ---- */
+  .right-panel {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .date-badge {
+    background: linear-gradient(135deg, #ff4444, #ff6b35);
+    border-radius: 12px;
+    padding: 10px 20px;
+    text-align: center;
+    box-shadow: 0 0 24px rgba(255,80,50,0.4);
+  }
+
+  .date-num {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 34px;
+    color: white;
+    line-height: 1;
+  }
+
+  .date-month {
+    font-family: 'Fredoka One', 'Nunito', sans-serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 2px;
+  }
+
+  .flag-stripe {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .flag-block {
+    background: #E30A17;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 14px;
+    box-shadow: 0 0 16px rgba(220,50,50,0.4);
+    color: white;
+    font-family: 'Fredoka One', 'Nunito', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  .org-text {
+    text-align: right;
+    font-family: 'Fredoka One', 'Nunito', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .org-text span {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+    font-family: 'Orbitron', monospace;
+  }
+
+  .free-badge {
+    background: rgba(0,200,120,0.15);
+    border: 1px solid rgba(0,200,120,0.4);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: 'Fredoka One', 'Nunito', sans-serif;
+    font-size: 14px;
+    color: #4ade80;
+    text-align: center;
+  }
+
+  /* ===================== PRINT HINT ===================== */
+  @media print {
+    body { background: white; padding: 0; gap: 0; }
+    .hint { display: none; }
+    .banner {
+      width: 100%;
+      height: auto;
+      box-shadow: none;
+      border-radius: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="hint">
+  📐 Stand üstü yatay yazı · Önerilen baskı: A1 Yatay (841×594mm) veya A2 Yatay<br>
+  Ctrl+P → Arka plan grafikleri ✓ → Yatay (Landscape) → PDF kaydet
+</div>
+
+<div class="banner">
+  <!-- BG layers -->
+  <div class="bg-stars"></div>
+  <div class="bg-glow-left"></div>
+  <div class="bg-glow-center"></div>
+  <div class="bg-glow-right"></div>
+  <div class="bg-grid"></div>
+  
+
+  <!-- Corner deco -->
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- LEFT: Robot -->
+  <div class="robot-wrap">
+    <svg class="robot-svg" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <line x1="80" y1="30" x2="80" y2="10" stroke="#00c8ff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="80" cy="7" r="5" fill="#00c8ff" filter="url(#glow2)"/>
+      <line x1="80" y1="18" x2="65" y2="12" stroke="#00c8ff" stroke-width="2" opacity="0.5"/>
+      <circle cx="63" cy="11" r="3" fill="#ff6b35" opacity="0.8"/>
+      <line x1="80" y1="18" x2="95" y2="12" stroke="#00c8ff" stroke-width="2" opacity="0.5"/>
+      <circle cx="97" cy="11" r="3" fill="#c084fc" opacity="0.8"/>
+      <rect x="45" y="30" width="70" height="60" rx="14" fill="#0f2a4a" stroke="#00c8ff" stroke-width="2"/>
+      <rect x="55" y="45" width="22" height="16" rx="5" fill="#001a33" stroke="#00c8ff" stroke-width="1.5"/>
+      <rect x="83" y="45" width="22" height="16" rx="5" fill="#001a33" stroke="#00c8ff" stroke-width="1.5"/>
+      <ellipse cx="66" cy="53" rx="7" ry="5" fill="#00c8ff" opacity="0.9"/>
+      <ellipse cx="94" cy="53" rx="7" ry="5" fill="#00c8ff" opacity="0.9"/>
+      <ellipse cx="66" cy="53" rx="3" ry="3" fill="white" opacity="0.8"/>
+      <ellipse cx="94" cy="53" rx="3" ry="3" fill="white" opacity="0.8"/>
+      <rect x="58" y="72" width="44" height="10" rx="5" fill="#001a33" stroke="#00c8ff" stroke-width="1.5"/>
+      <line x1="69" y1="72" x2="69" y2="82" stroke="#00c8ff" stroke-width="1" opacity="0.5"/>
+      <line x1="80" y1="72" x2="80" y2="82" stroke="#00c8ff" stroke-width="1" opacity="0.5"/>
+      <line x1="91" y1="72" x2="91" y2="82" stroke="#00c8ff" stroke-width="1" opacity="0.5"/>
+      <rect x="72" y="90" width="16" height="12" rx="3" fill="#0a1f36" stroke="#00c8ff" stroke-width="1.5"/>
+      <rect x="30" y="102" width="100" height="70" rx="16" fill="#0a1f36" stroke="#00c8ff" stroke-width="2"/>
+      <rect x="50" y="112" width="60" height="40" rx="8" fill="#06101f" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+      <rect x="55" y="117" width="50" height="14" rx="4" fill="#001a2e" stroke="#00c8ff" stroke-width="1"/>
+      <text x="80" y="128" font-family="monospace" font-size="8" fill="#00c8ff" text-anchor="middle" font-weight="bold">BIP-BOP v2.3</text>
+      <circle cx="62" cy="140" r="5" fill="#ff6b35" opacity="0.85"/>
+      <circle cx="80" cy="140" r="5" fill="#00c87a" opacity="0.85"/>
+      <circle cx="98" cy="140" r="5" fill="#c084fc" opacity="0.85"/>
+      <rect x="4" y="105" width="22" height="50" rx="10" fill="#0a1f36" stroke="#00c8ff" stroke-width="1.5"/>
+      <rect x="134" y="105" width="22" height="50" rx="10" fill="#0a1f36" stroke="#00c8ff" stroke-width="1.5"/>
+      <ellipse cx="15" cy="162" rx="12" ry="8" fill="#0d2640" stroke="#00c8ff" stroke-width="1.5"/>
+      <ellipse cx="145" cy="162" rx="12" ry="8" fill="#0d2640" stroke="#00c8ff" stroke-width="1.5"/>
+      <rect x="45" y="172" width="28" height="22" rx="8" fill="#0a1f36" stroke="#00c8ff" stroke-width="1.5"/>
+      <rect x="87" y="172" width="28" height="22" rx="8" fill="#0a1f36" stroke="#00c8ff" stroke-width="1.5"/>
+      <rect x="40" y="190" width="38" height="12" rx="6" fill="#0d2640" stroke="#00c8ff" stroke-width="1.5"/>
+      <rect x="82" y="190" width="38" height="12" rx="6" fill="#0d2640" stroke="#00c8ff" stroke-width="1.5"/>
+    </svg>
+    <div class="robot-label">BIP-BOP</div>
+  </div>
+
+  <!-- CENTER: Main text -->
+  <div class="center-content">
+    <div class="top-eyebrow">⏱ &nbsp; BIP-BOP ILE &nbsp; ⏱</div>
+
+    <div class="main-title">
+      <span class="title-line1">ZAMAN MAKINESI</span>
+      <span class="title-line2">TAMIRCISI</span>
+    </div>
+
+    <div class="tagline">
+      <div class="tagline-dot"></div>
+      <div class="tagline-text">Kodlamayı öğren · Tarihi keşfet · Makineyi onar!</div>
+      <div class="tagline-dot"></div>
+    </div>
+
+    <div class="era-chips">
+      <div class="chip"><span class="chip-emoji">🦖</span><span class="chip-text">Dinozorlar Çağı</span></div>
+      <div class="chip"><span class="chip-emoji">🏺</span><span class="chip-text">Antik Mısır</span></div>
+      <div class="chip"><span class="chip-emoji">🚀</span><span class="chip-text">Uzay</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Date & info -->
+  <div class="right-panel">
+    <div class="date-badge">
+      <div class="date-num">23</div>
+      <div class="date-month">NISAN</div>
+    </div>
+
+    <div class="flag-stripe">
+      <div class="flag-block"> ☾ ★  &nbsp; Ulusal Egemenlik</div>
+    </div>
+
+    <div class="free-badge">🎮 &nbsp; Ücretsiz Oyna!</div>
+
+    <div id="logo">
+        <img src="bulut_bilisim_logo.png" alt="" width="100">
+        <img src="hsd-logo-white.png" alt="" width="130">
+        
+    </div>
+    <div class="org-text">
+      Aziz Nesin Vakfı<br>
+      Çocuk Şenliği 2026
+      <span>AREL UNIVERSITESI</span>
+    </div>
+  </div>
+</div>
+
+<div class="hint">
+  💡 İpucu: Tarayıcı zoom'unu %80'e çekerek tam görüntüle · Baskı için PDF olarak kaydet
+</div>
+
+</body>
+</html>

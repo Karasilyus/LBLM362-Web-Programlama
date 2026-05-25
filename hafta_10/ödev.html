@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div id="soru1">
+      <h1>1.soru</h1>
+
+      <p>yazi1</p>
+      <p>yazi2</p>
+      <button id="btn_soru1">paragraf degitir</button>
+    </div>
+    <hr />
+    <br /><br /><br />
+
+    <div id="soru2">
+      <h1>2.soru</h1>
+
+      <label for="">Metin giriniz : </label>
+      <p id="demo"></p>
+      <input type="text" id="metinGir" />
+    </div>
+    <hr />
+
+    <br /><br /><br />
+
+    <div id="soru3">
+      <h1>3.soru</h1>
+      <ul id="ul"></ul>
+      <input type="text" name="" id="metin" placeholder="Metin giriniz" />
+      <button id="btn_soru3">Listeye Ekle</button>
+    </div>
+    <hr />
+    <br /><br /><br />
+    <div id="soru4">
+      <h1>4.soru</h1>
+      <ul id="myList">
+        <li>item1</li>
+        <li>item2</li>
+        <li>item3</li>
+        <li>item1</li>
+        <li>item2</li>
+        <li>item3</li>
+      </ul>
+    </div>
+    <hr />
+    <br /><br /><br />
+
+    <div id="soru5">
+        <h1>5.soru</h1>
+         <label for="">checkbox bas ve p leri yok et</label> <input type="checkbox" name="" id="checkbox1"><br>
+<br><br>
+         <p>Lorem, ipsum.</p>
+         <p>Lorem, ipsum.</p>
+         <p>Lorem, ipsum.</p>
+
+    </div>
+<hr />
+    <br /><br /><br />
+
+    <div id="soru6">
+        <h1>6.soru</h1>
+        <h2>h2 yazi 1</h2>
+        <h2>h2 yazi 2</h2>
+        <h2>h2 yazi 3</h2>
+            <br>
+        <button id="btn_soru6">h2 lerin metnini büyük harf yap</button>
+    </div>
+
+  <hr />
+    <br /><br /><br />
+    
+    <div id="soru7">
+        <h1>7.soru</h1>
+
+        <label for="">metin yaz</label>
+        <input type="text" name="" id="soru7_metin">
+        <br>
+        <label> anlık karakter sayısı tutan span : </label> <span id="soru7_span"> </span>
+
+    </div>
+
+    <hr />
+    <br /><br /><br />
+
+    <div id="soru8">
+        <h1>8.soru</h1>
+        <p>paragraf metni</p>
+        <button id="soru8_btn">divlere css ekle</button>
+    </div>
+
+    <hr />
+    <br /><br /><br />
+
+    <div id="soru9">
+        <h1>9.soru</h1>
+        <p>paragraf metni</p>
+        <img src="harry_2.jpg" alt="">
+        <button id="soru9_btn">Resmi Değiştir</button>
+    </div>
+
+    <hr />
+    <br /><br /><br />
+
+    <div id="soru10">
+        <h1>10.soru</h1>
+        <p>paragraf metni</p>
+        <button id="soru10_btn">tüm p lerin yazısını ters çevir</button>
+    </div>
+     <hr />
+    <br /><br /><br />
+
+-------------------------------------------------------------
+
+
+    <script id="soru1">
+      const btn_soru1 = document.getElementById("btn_soru1");
+      btn_soru1.addEventListener("click", function () {
+        const paragraphs = document.querySelectorAll("p");
+        paragraphs.forEach((p) => {
+          p.style.color = "blue";
+        });
+      });
+    </script>
+
+    <script id="soru2">
+      const input = document.getElementById("metinGir");
+      const demo = document.getElementById("demo");
+
+      input.addEventListener("input", function () {
+        demo.textContent = input.value;
+      });
+    </script>
+
+    <script id="soru3">
+      const btn_soru3 = document.getElementById("btn_soru3");
+      const metin = document.getElementById("metin");
+      btn_soru3.addEventListener("click", function () {
+        const liste = document.createElement("li");
+        const node = document.createTextNode(metin.value);
+        liste.appendChild(node);
+
+        const element = document.getElementById("ul");
+        element.appendChild(liste);
+      });
+    </script>
+
+    <script id="soru4">
+      document.getElementById("myList").addEventListener("click", function (e) {
+        if (e.target.tagName === "LI") {
+          e.target.remove();
+        }
+      });
+    </script>
+
+    <script id="soru5">
+      const checkbox = document.getElementById("checkbox1");
+      const paragraphs = document.querySelectorAll("p");
+
+      checkbox.addEventListener("change", function () {
+        paragraphs.forEach((p) => {
+          p.style.display = checkbox.checked ? "none" : "block";
+        });
+      });
+    </script>
+
+    <script id="soru6">
+      const btn_soru6 = document.getElementById("btn_soru6");
+      btn_soru6.addEventListener("click", function () {
+        const h2Elements = document.querySelectorAll("h2");
+        h2Elements.forEach((h2) => {
+          h2.textContent = h2.textContent.toUpperCase();
+        });
+      });
+    </script>
+
+    <script id="soru7">
+      const soru7_metin = document.getElementById("soru7_metin");
+      const soru7_span = document.getElementById("soru7_span");
+
+      soru7_metin.addEventListener("input", function () {
+        soru7_span.textContent = soru7_metin.value.length;
+      });
+    </script>
+
+    <script id="soru8">
+      const soru8_btn = document.getElementById("soru8_btn");
+      soru8_btn.addEventListener('click', function() {
+            const divs = document.querySelectorAll('#soru8');
+            divs.forEach(div => 
+            div.style.backgroundColor = 'lightblue');
+            div.style.padding = '10px';
+            div.classList.add('active');
+        });
+    </script>
+
+    <script id="soru9">
+      const soru9_btn = document.getElementById("soru9_btn");
+      const img = document.querySelector("#soru9 img");
+
+      soru9_btn.addEventListener("click", function () {
+        img.src = "kedi_resmi.jpg";
+      });
+    </script>
+
+    <script id="soru10">
+      const soru10_btn = document.getElementById("soru10_btn");
+      soru10_btn.addEventListener("click", function () {
+        const paragraphs = document.querySelectorAll("p");
+        paragraphs.forEach((p) => {
+          p.textContent = p.textContent.split("").reverse().join("");
+        });
+      });
+    </script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

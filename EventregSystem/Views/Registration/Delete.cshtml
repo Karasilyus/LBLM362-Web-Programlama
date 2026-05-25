@@ -1,0 +1,14 @@
+@model EventregSystem.Models.Registration
+
+<h2>Kayıt Sil</h2>
+<div>
+    <h3>@Model.Event.EventName</h3>
+    <p><strong>Katılımcı Adı:</strong> @Model.Participant.FullName</p>
+    <p><strong>Kayıt Tarihi:</strong> @Model.RegistrationDate.ToString("dd/MM/yyyy")</p>
+</div>
+<form asp-controller="Registration" asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger mt-3">Sil</button>
+    <a asp-controller="Registration" asp-action="Index" class="btn btn-secondary mt-3">Geri Dön</a>
+</form> 
+

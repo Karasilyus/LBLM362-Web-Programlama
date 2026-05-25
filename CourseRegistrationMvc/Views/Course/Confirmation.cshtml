@@ -1,0 +1,29 @@
+@model CourseRegistrationMvc.Models.StudentRegistrationModel
+
+@{
+    ViewData["Title"] = "Kayıt Onayı";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-success">
+        <h4 class="alert-heading">Kayıt başarılı!</h4>
+        <p>Aşağıda yer alan ders için kaydınız başarıyla oluşturulmuştur.</p>
+    </div>
+
+    <div class="card mt-4" style="max-width: 500px;">
+        <div class="card-header">
+            Kayıt Detayları
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Öğrenci Adı:</strong> @Model.StudentName</li>
+            <li class="list-group-item"><strong>Öğrenci Numarası:</strong> @Model.StudentNumber</li>
+            <li class="list-group-item"><strong>E-posta:</strong> @Model.Email</li>
+            <li class="list-group-item"><strong>Seçilen Ders Adı:</strong> @Model.SelectedCourse?.CourseName</li>
+            <li class="list-group-item"><strong>Dersin Öğretim Elemanı:</strong> @Model.SelectedCourse?.Instructor</li>
+        </ul>
+    </div>
+
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-primary">Ders Listesine Dön</a>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+@model MyKutuphane.Models.Book
+<h1>Book Create</h1> 
+<form asp-action="Create" method="post">
+    <label>Book Name : </label>
+    <input asp-for = "BookName"/>
+
+    <label>Author Name : </label>
+    <input asp-for = "AuthorName"/>
+
+    <label>Category : </label>
+    <input asp-for = "Category"/>
+
+    <label>Publish Year : </label>
+    <input asp-for = "PublishYear"/>  
+
+    <label>Is Available : </label>
+    <input asp-for = "IsAvailable" type="checkbox"/>
+
+    
+
+    
+   <br/>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

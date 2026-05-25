@@ -1,0 +1,25 @@
+@model List<EventregSystem.Models.Participant>
+
+<h2>Katılımcılar</h2>
+<a asp-action="Create" class="btn btn-primary"> Yeni bir katılımcı oluştur</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Email</th>
+            <th> Departman </th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Email</td>
+                <td>@item.Department</td>
+            
+            </tr>
+        }
+    </tbody>
+</table>

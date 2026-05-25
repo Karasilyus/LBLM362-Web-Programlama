@@ -1,0 +1,12 @@
+@model MyKutuphane.Models.Book
+<h1>Book Details</h1>
+<p><strong>Id:</strong> @Model.Id</p>
+<p><strong>Book Name:</strong> @Model.BookName</p>
+<p><strong>Author Name:</strong> @Model.AuthorName</p>
+<p><strong>Publish Year:</strong> @Model.PublishYear</p>
+<p><strong>Category:</strong> @Model.Category</p>
+<p><strong>Is Available:</strong> @(Model.IsAvailable ? "Yes" : "No")</p>
+
+    
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

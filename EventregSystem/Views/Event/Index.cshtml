@@ -1,0 +1,32 @@
+@model List<EventregSystem.Models.Event>
+@{
+    ViewData["Title"] = "Events";
+}
+<h2>Events</h2>
+<a asp-action="Create" class="btn btn-primary"> Yeni bir etkinlik oluştur</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Etkinlik Adı</th>
+            <th>Konum</th>
+            <th>Tarih</th>
+            <th>Kapasite</th>
+            <th>Aksiyon</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EventName</td>
+                <td>@item.Location</td>
+                <td>@item.EventDate.ToString("dd/MM/yyyy")
+                </td>
+                <td> @item.Capacity</td>
+                <td>
+                    <a asp-controller="Event" asp-action="Details" asp-route-id="@item.Id" class="btn btn-secondary">Detaylar</a>
+                    <a asp-controller="Event" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Sil</a>
+            </tr>
+        }
+    </tbody>

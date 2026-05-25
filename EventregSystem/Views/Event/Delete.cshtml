@@ -1,0 +1,14 @@
+@model EventregSystem.Models.Event
+
+<h2>Etkinlik Sil</h2>
+<div>
+    <h3>@Model.EventName</h3>
+    <p><strong>Konum:</strong> @Model.Location</p>
+    <p><strong>Tarih:</strong> @Model.EventDate.ToString("dd/MM/yyyy")</p>
+    <p><strong>Kapasite:</strong> @Model.Capacity</p>
+</div>
+<form asp-controller="Event" asp-action="Delete" method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger mt-3">Sil</button>
+    <a asp-controller="Event" asp-action="Index" class="btn btn-secondary mt-3">Geri Dön</a>
+</form> 

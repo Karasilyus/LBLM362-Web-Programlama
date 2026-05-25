@@ -1,0 +1,77 @@
+@model StudentInfoSystem.Models.Student
+<h2>Student Details</h2>
+<hr />
+
+<div class="container">
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Student Number:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.StudentNumber
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Full Name:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.FullName
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Department:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.Department
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Email:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.Email
+        </div>
+    </div>
+</div>
+
+<hr />
+<h3>Enrolled Courses</h3>
+
+@if (Model.Enrollments != null && Model.Enrollments.Count > 0)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Course Name</th>
+                <th>Instructor</th>
+                <th>Credit</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var enrollment in Model.Enrollments)
+            {
+                <tr>
+                    <td>@enrollment.Course?.CourseName</td>
+                    <td>@enrollment.Course?.InstructorName</td>
+                    <td>@enrollment.Course?.Credit</td>
+                    <td>@enrollment.Grade</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No courses enrolled.</p>
+}
+
+<br />
+<a asp-controller="Student" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-controller="Student" asp-action="Index" class="btn btn-danger">Back</a>

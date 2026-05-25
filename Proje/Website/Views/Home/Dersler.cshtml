@@ -1,0 +1,35 @@
+﻿@model List<Website.Models.Ders>
+
+@{
+    ViewData["Title"] = "Derslerim";
+}
+<h1>@ViewData["Title"]</h1>
+
+<h2 style="text-align: justify;">
+    Bu sayfada, aldığım derslerin bilgilerini bulabilirsiniz.
+</h2>
+<br><br>
+<table>
+<thead>
+    <tr>
+        <th>Ders Adı</th>
+        <th>Ders Kodu</th>
+        <th>Kredi</th>
+        <th>Öğretim Üyesi</th>
+        <th>Aldığı Dönem</th>
+        <th>Not</th>
+    </tr>
+</thead>
+<tbody>
+    @foreach (var ders in Model)
+    {
+        <tr>
+            <td>@ders.DersName</td>
+            <td>@ders.DersCodu</td>
+            <td>@ders.Credit</td>
+            <td>@ders.InstructorName</td>
+            <td>@ders.Donem</td>
+            <td>@ders.Not</td>
+        </tr>
+    }
+</table>

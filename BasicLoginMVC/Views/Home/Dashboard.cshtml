@@ -1,0 +1,11 @@
+@model BasicLoginMVC.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2>Dashboard</h2>
+<p>Login successful!</p>
+<p>Welcome, @ViewBag.FullName!</p>
+
+<p>Your username=@ViewBag.Username</p>
+
+<a asp-controller="Account" asp-action="Logout">Logout</a>

@@ -1,0 +1,18 @@
+@model EventregSystem.Models.Event
+<h2>Etkinlik Düzenle</h2>
+
+<form asp-controller="Event" asp-action="Edit" method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <label for="">Etkinlik Adı</label>
+    <input type="text" name="EventName" class="form-control" value="@Model.EventName" />
+    <label for="">Konum</label>
+    <input type="text" name="Location" class="form-control" value="@Model.Location" />
+    <label for="">Tarih</label>
+    <input type="date" name="EventDate" class="form-control" value="@Model.EventDate.ToString("yyyy-MM-dd")" />
+    <label for="">Kapasite</label>
+    <input type="number" name="Capacity" class="form-control" value="@Model.Capacity" />
+
+    <button type="submit" class="btn btn-primary mt-3">Güncelle</button>
+
+    <a asp-controller="Event" asp-action="Index" class="btn btn-secondary mt-3">Geri Dön</a>
+</form>

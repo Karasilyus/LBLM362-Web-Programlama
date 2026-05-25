@@ -1,0 +1,39 @@
+@model List<StudentInfoSystem.Models.Course>
+
+<h2>Courses List</h2>
+
+<a asp-controller="Course" asp-action="Create" class="btn btn-primary">Add New Course</a>
+<hr />
+
+<table>
+    <thead>
+        <tr>
+               
+            <th>Course Name</th>
+            <th>Credits</th>
+            <th>Instructor Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                
+                <td>@course.CourseName</td>
+                <td>@course.Credit</td>
+                <td>@course.InstructorName</td>
+                        
+                <td>
+                    <a asp-controller="Course" asp-action="Details" asp-route-id="@course.Id"class="btn btn-primary">Details</a>
+                    |
+                    <a asp-controller="Course" asp-action="Edit" asp-route-id="@course.Id" class="btn btn-warning">Edit</a>
+                    |
+                    <a asp-controller="Course" asp-action="Delete" asp-route-id="@course.Id"class="btn btn-danger">Delete</a>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

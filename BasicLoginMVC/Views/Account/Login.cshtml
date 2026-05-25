@@ -1,0 +1,36 @@
+@model BasicLoginMVC.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";}
+ 
+
+ <h2>Login Page</h2> 
+
+ @if (ViewBag.ErrorMessage != null)
+ {
+     <div style="color: red; margin-bottom: 10px;">@ViewBag.ErrorMessage</div>
+ }  
+
+    <form method="post" asp-action="Login" asp-controller="Account">
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" name="Username" required />
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="Password" required />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <p>Test Users:</p>
+    <ul>
+        <li>Username: admin, Password: admin</li>
+        <li>Username: user, Password: user</li>
+    </ul>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }

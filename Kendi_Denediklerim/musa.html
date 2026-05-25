@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work - Mahallenin Dijital Meydanı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .page { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .page.active { display: block; }
+        .active-nav { color: #2563eb; border-top: 3px solid #2563eb; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @keyframes pulse-red { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .animate-pulse-red { animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        /* Harita arkaplanı için varsayılan bir görsel */
+        .map-bg { background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&auto=format&fit=crop&q=60'); background-size: cover; background-position: center; }
+    </style>
+</head>
+<body class="bg-gray-50 pb-24 font-sans text-gray-900">
+
+    <header class="bg-white p-4 shadow-sm sticky top-0 z-50 flex justify-between items-center border-b border-gray-100">
+        <h1 class="text-2xl font-black text-blue-600 tracking-tighter italic">WORK</h1>
+        <div class="flex items-center gap-3">
+            <button onclick="openModal()" class="bg-orange-500 text-white p-2 rounded-full w-9 h-9 flex items-center justify-center shadow-lg transition hover:scale-105">
+                <i class="fas fa-plus text-sm"></i>
+            </button>
+            <div class="w-10 h-10 bg-gray-200 rounded-full border-2 border-blue-100 shadow-sm overflow-hidden cursor-pointer">
+                <img src="https://i.pravatar.cc/100?u=me" alt="Profil">
+            </div>
+        </div>
+    </header>
+
+    <main id="appContent" class="p-4 max-w-md mx-auto">
+
+        <!-- HARİTA SAYFASI -->
+        <div id="mapPage" class="page active">
+            <!-- Arkaplanlı Harita Alanı -->
+            <div class="relative h-80 rounded-3xl overflow-hidden shadow-md mb-6 map-bg border-2 border-white">
+                <div class="absolute inset-0 bg-blue-900/20"></div>
+                
+                <!-- Pin 1 -->
+                <div class="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer hover:scale-110 transition">
+                    <span class="bg-white px-2 py-1 rounded-full text-[10px] font-bold shadow-md text-gray-800 mb-1">₺250/sa</span>
+                    <img src="https://i.pravatar.cc/150?u=1" class="w-10 h-10 rounded-full border-2 border-blue-500 shadow-lg">
+                    <div class="w-2 h-2 bg-blue-500 rounded-full mt-1"></div>
+                </div>
+
+                <!-- Pin 2 -->
+                <div class="absolute top-1/2 right-1/4 transform translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer hover:scale-110 transition">
+                    <span class="bg-white px-2 py-1 rounded-full text-[10px] font-bold shadow-md text-orange-600 mb-1">Kampanya</span>
+                    <div class="w-10 h-10 rounded-full border-2 border-orange-500 shadow-lg bg-white flex items-center justify-center text-orange-500 text-lg">
+                        <i class="fas fa-pizza-slice"></i>
+                    </div>
+                    <div class="w-2 h-2 bg-orange-500 rounded-full mt-1"></div>
+                </div>
+
+                <!-- Hedef / Konumum -->
+                <button class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-blue-600">
+                    <i class="fas fa-crosshairs text-lg"></i>
+                </button>
+            </div>
+
+            <h3 class="font-bold mb-3 text-gray-700 uppercase text-xs tracking-widest">Hızlı Kategoriler</h3>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar mb-6">
+                <button class="bg-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm border border-gray-100 whitespace-nowrap"><i class="fas fa-broom text-blue-500 mr-1"></i> Temizlik</button>
+                <button class="bg-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm border border-gray-100 whitespace-nowrap"><i class="fas fa-wrench text-gray-500 mr-1"></i> Tamirat</button>
+                <button class="bg-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm border border-gray-100 whitespace-nowrap"><i class="fas fa-utensils text-orange-500 mr-1"></i> Gıda</button>
+                <button class="bg-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm border border-gray-100 whitespace-nowrap"><i class="fas fa-truck text-green-500 mr-1"></i> Nakliye</button>
+            </div>
+
+            <h3 class="font-bold mb-3 text-gray-700 uppercase text-xs tracking-widest">Yakınında Aktif</h3>
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-3">
+                <img src="https://i.pravatar.cc/150?u=5" class="w-12 h-12 rounded-full object-cover">
+                <div class="flex-1">
+                    <h4 class="font-bold text-sm">Ayşe Y. <span class="text-xs font-normal text-gray-500">(Ev Temizliği)</span></h4>
+                    <div class="flex items-center text-[10px] text-gray-500 mt-1">
+                        <i class="fas fa-star text-yellow-400 mr-1"></i> 4.9 (12 Yorum) • 200m
+                    </div>
+                </div>
+                <button class="bg-blue-50 text-blue-600 px-3 py-2 rounded-lg text-xs font-bold">Çağır</button>
+            </div>
+        </div>
+
+        <!-- LİSTE SAYFASI -->
+        <div id="listPage" class="page">
+            <!-- Arama ve Filtre -->
+            <div class="sticky top-[72px] bg-gray-50 pt-1 pb-4 z-40">
+                <div class="relative mb-3">
+                    <i class="fas fa-search absolute left-4 top-3.5 text-gray-400"></i>
+                    <input type="text" placeholder="Usta, hizmet veya ürün ara..." class="w-full pl-10 pr-4 py-3 rounded-2xl border border-gray-200 shadow-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm font-medium">
+                </div>
+                <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                    <button class="bg-gray-800 text-white px-4 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap">Hepsi</button>
+                    <button class="bg-white border border-gray-200 text-gray-600 px-4 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap">✅ Sadece Onaylılar</button>
+                    <button class="bg-white border border-gray-200 text-gray-600 px-4 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap">⚡ Acil Gelenler</button>
+                    <button class="bg-white border border-gray-200 text-gray-600 px-4 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap">⭐ En Yüksek Puan</button>
+                </div>
+            </div>
+
+            <!-- Liste Elemanları -->
+            <div class="space-y-3">
+                <!-- Eleman 1 -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm flex items-center justify-between border border-gray-100 hover:border-blue-300 transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <img src="https://i.pravatar.cc/150?u=12" class="w-14 h-14 rounded-full object-cover">
+                            <span class="absolute -bottom-1 -right-1 bg-green-500 text-white text-[8px] p-1 rounded-full border-2 border-white"><i class="fas fa-check"></i></span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Ali Usta <span class="text-blue-600 font-normal">Tesisat</span></h4>
+                            <div class="flex gap-2 mt-1">
+                                <span class="text-[10px] bg-gray-100 px-1.5 py-0.5 rounded text-gray-600"><i class="fas fa-map-marker-alt"></i> 400m</span>
+                                <span class="text-[10px] bg-yellow-50 px-1.5 py-0.5 rounded text-yellow-700"><i class="fas fa-star"></i> 4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-blue-600 font-black text-sm mb-1">₺300/sa</div>
+                        <button class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md">İstek At</button>
+                    </div>
+                </div>
+
+                <!-- Eleman 2 -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm flex items-center justify-between border border-gray-100 hover:border-blue-300 transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 bg-pink-50 rounded-full flex items-center justify-center text-pink-500 text-xl border border-pink-100">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Zeynep Hoca <span class="text-pink-600 font-normal">İngilizce</span></h4>
+                            <div class="flex gap-2 mt-1">
+                                <span class="text-[10px] bg-gray-100 px-1.5 py-0.5 rounded text-gray-600"><i class="fas fa-map-marker-alt"></i> 1.2km</span>
+                                <span class="text-[10px] bg-yellow-50 px-1.5 py-0.5 rounded text-yellow-700"><i class="fas fa-star"></i> 5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-blue-600 font-black text-sm mb-1">₺450/sa</div>
+                        <button class="bg-white border border-gray-200 text-gray-700 px-3 py-1.5 rounded-lg text-xs font-bold">Profili Gör</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VİTRİN SAYFASI -->
+        <div id="adsPage" class="page">
+            <h3 class="font-black text-red-600 text-sm mb-3 uppercase flex items-center gap-2">
+                <i class="fas fa-bolt animate-pulse-red"></i> FLAŞ KAMPANYALAR
+            </h3>
+            <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl p-4 text-white shadow-xl mb-8 relative overflow-hidden">
+                <i class="fas fa-percent absolute -right-4 -bottom-4 text-6xl text-white/20"></i>
+                <div class="relative z-10 flex justify-between items-start">
+                    <div>
+                        <h4 class="font-black text-lg shadow-sm">Özkan Kasap</h4>
+                        <p class="text-xs mt-1 opacity-90 font-medium">Kıyma ve Kuşbaşı çeşitlerinde net indirim!</p>
+                    </div>
+                    <span class="text-xs bg-white text-red-600 px-2 py-1 rounded font-black shadow-md">%20 İNDİRİM</span>
+                </div>
+                <div class="mt-4 relative z-10 flex justify-between items-center bg-white/20 p-2 rounded-lg backdrop-blur-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="far fa-clock"></i>
+                        <span class="text-[10px] font-bold tracking-wider">KALAN SÜRE: 04:22:15</span>
+                    </div>
+                    <button class="bg-white text-red-600 px-3 py-1.5 rounded-md text-[10px] font-black uppercase shadow-sm">Kodu Al</button>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-black text-blue-600 text-sm uppercase">MAHALLE PAZARI</h3>
+                <span class="text-[10px] text-gray-400 font-bold cursor-pointer">Tümünü Gör ></span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <!-- Ürün 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 relative">
+                    <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=300" class="h-28 w-full object-cover">
+                    <div class="absolute top-2 right-2 bg-white/80 backdrop-blur-sm p-1.5 rounded-full text-xs text-gray-500 cursor-pointer hover:text-red-500"><i class="far fa-heart"></i></div>
+                    <div class="p-3">
+                        <h5 class="font-bold text-xs text-gray-800 truncate">Hacer Abla Mantısı</h5>
+                        <div class="flex justify-between items-end mt-2">
+                            <p class="text-blue-600 font-black text-sm">₺300<span class="text-[9px] text-gray-400 font-normal">/kg</span></p>
+                            <button class="bg-blue-50 text-blue-600 p-1.5 rounded text-[10px]"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ürün 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 relative">
+                    <img src="https://images.unsplash.com/photo-1606756790138-261d2b21caa7?w=300" class="h-28 w-full object-cover">
+                    <div class="absolute top-2 right-2 bg-white/80 backdrop-blur-sm p-1.5 rounded-full text-xs text-gray-500 cursor-pointer hover:text-red-500"><i class="far fa-heart"></i></div>
+                    <div class="p-3">
+                        <h5 class="font-bold text-xs text-gray-800 truncate">Ev Yapımı Zeytinyağı</h5>
+                        <div class="flex justify-between items-end mt-2">
+                            <p class="text-blue-600 font-black text-sm">₺250<span class="text-[9px] text-gray-400 font-normal">/lt</span></p>
+                            <button class="bg-blue-50 text-blue-600 p-1.5 rounded text-[10px]"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MESAJLAR SAYFASI -->
+        <div id="messagePage" class="page">
+            <div class="relative mb-4">
+                <i class="fas fa-search absolute left-4 top-3 text-gray-400"></i>
+                <input type="text" placeholder="Mesajlarda ara..." class="w-full pl-10 pr-4 py-2 bg-white rounded-xl border border-gray-200 shadow-sm focus:outline-none focus:border-blue-500 text-sm">
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden divide-y divide-gray-100">
+                <!-- Okunmamış Mesaj -->
+                <div class="p-4 flex gap-3 items-center cursor-pointer hover:bg-gray-50 transition bg-blue-50/30">
+                    <div class="relative">
+                        <img src="https://i.pravatar.cc/150?u=12" class="w-12 h-12 rounded-full border border-gray-200">
+                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-baseline mb-0.5">
+                            <h4 class="font-bold text-gray-900 text-sm truncate">Ali Usta (Tesisat)</h4>
+                            <span class="text-[10px] font-bold text-blue-600">10:42</span>
+                        </div>
+                        <p class="text-xs font-bold text-gray-800 truncate">Merhaba, yarın sabah 10'da müsaidim.</p>
+                    </div>
+                    <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                </div>
+
+                <!-- Okunmuş Mesaj -->
+                <div class="p-4 flex gap-3 items-center cursor-pointer hover:bg-gray-50 transition">
+                    <img src="https://i.pravatar.cc/150?u=3" class="w-12 h-12 rounded-full border border-gray-200">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-baseline mb-0.5">
+                            <h4 class="font-bold text-gray-700 text-sm truncate">Özkan Kasap</h4>
+                            <span class="text-[10px] text-gray-400">Dün</span>
+                        </div>
+                        <p class="text-xs text-gray-500 truncate flex items-center gap-1">
+                            <i class="fas fa-check-double text-blue-500 text-[10px]"></i> Siparişiniz yola çıkmıştır.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Okunmuş Mesaj -->
+                <div class="p-4 flex gap-3 items-center cursor-pointer hover:bg-gray-50 transition">
+                    <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-pink-500 font-bold text-lg">
+                        ZH
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-baseline mb-0.5">
+                            <h4 class="font-bold text-gray-700 text-sm truncate">Zeynep Hoca</h4>
+                            <span class="text-[10px] text-gray-400">Pzt</span>
+                        </div>
+                        <p class="text-xs text-gray-500 truncate flex items-center gap-1">
+                            <i class="fas fa-check-double text-gray-300 text-[10px]"></i> Teşekkürler, haftaya görüşürüz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- PAYLAŞIM MODALI -->
+    <div id="uploadModal" class="hidden fixed inset-0 bg-gray-900/60 z-[60] flex items-end transition-opacity backdrop-blur-sm">
+        <div class="bg-white w-full rounded-t-[2rem] p-6 pb-10 shadow-2xl animate-slide-up transform transition-transform duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-black text-gray-800 uppercase tracking-tight text-lg">Ne Paylaşmak İstersin?</h2>
+                <button onclick="closeModal()" class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition">✕</button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <button class="bg-blue-50 border-2 border-transparent hover:border-blue-200 p-5 rounded-2xl flex flex-col items-center gap-3 transition">
+                    <div class="w-12 h-12 bg-white rounded-full shadow-sm flex items-center justify-center text-blue-600 text-xl">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-blue-800 uppercase">Ürün Satışı</span>
+                </button>
+                <button class="bg-orange-50 border-2 border-transparent hover:border-orange-200 p-5 rounded-2xl flex flex-col items-center gap-3 transition">
+                    <div class="w-12 h-12 bg-white rounded-full shadow-sm flex items-center justify-center text-orange-500 text-xl">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-orange-800 uppercase text-center leading-tight">Kampanya/<br>Duyuru</span>
+                </button>
+            </div>
+            <input type="text" placeholder="İlan Başlığı Girin..." class="w-full p-4 border border-gray-200 rounded-2xl mb-4 outline-none font-bold text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+            <button onclick="closeModal(); alert('İlan sayfasına yönlendiriliyor...')" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black shadow-lg shadow-blue-200 uppercase tracking-widest hover:bg-blue-700 transition">Devam Et</button>
+        </div>
+    </div>
+
+    <!-- ALT NAVİGASYON -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around p-1 z-50 pb-safe">
+        <button onclick="switchTab('mapPage', 'Harita', this)" class="nav-btn flex flex-col items-center p-2 active-nav w-16 transition-colors">
+            <i class="fas fa-map-location-dot text-xl mb-1"></i>
+            <span class="text-[9px] font-black">HARİTA</span>
+        </button>
+        <button onclick="switchTab('listPage', 'İlanlar', this)" class="nav-btn flex flex-col items-center p-2 text-gray-400 w-16 transition-colors">
+            <i class="fas fa-search text-xl mb-1"></i>
+            <span class="text-[9px] font-black">LİSTE</span>
+        </button>
+        <button onclick="switchTab('adsPage', 'Vitrin', this)" class="nav-btn flex flex-col items-center p-2 text-gray-400 w-16 transition-colors">
+            <i class="fas fa-store text-xl mb-1"></i>
+            <span class="text-[9px] font-black">VİTRİN</span>
+        </button>
+        <button onclick="switchTab('messagePage', 'Mesajlar', this)" class="nav-btn flex flex-col items-center p-2 text-gray-400 w-16 relative transition-colors">
+            <i class="fas fa-paper-plane text-xl mb-1"></i>
+            <span class="absolute top-1 right-3 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full"></span>
+            <span class="text-[9px] font-black">MESAJ</span>
+        </button>
+    </nav>
+
+    <script>
+        // Sayfa Değiştirme Fonksiyonu
+        function switchTab(pageId, title, btn) {
+            // Tüm sayfaları gizle
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // İstenen sayfayı göster
+            document.getElementById(pageId).classList.add('active');
+            
+            // Tüm butonların aktif stilini temizle
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('active-nav');
+                b.classList.add('text-gray-400');
+            });
+            
+            // Tıklanan butona aktif stili ver
+            btn.classList.add('active-nav');
+            btn.classList.remove('text-gray-400');
+
+            // Sayfanın en üstüne kaydır
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Modal İşlemleri
+        function openModal() { 
+            const modal = document.getElementById('uploadModal');
+            modal.classList.remove('hidden');
+        }
+        function closeModal() { 
+            document.getElementById('uploadModal').classList.add('hidden'); 
+        }
+
+        // Modal dışına tıklandığında kapatma
+        document.getElementById('uploadModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

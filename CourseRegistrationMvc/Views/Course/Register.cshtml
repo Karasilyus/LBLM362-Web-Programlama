@@ -1,0 +1,48 @@
+@model CourseRegistrationMvc.Models.StudentRegistrationModel
+
+@{
+    ViewData["Title"] = "Ders Kayıt Formu";
+}
+
+<div class="container mt-4">
+    <h2>Ders Kayıt Formu</h2>
+
+    <form asp-action="Register" method="post" class="mt-4" style="max-width: 500px;">
+        <div class="mb-3">
+            <label asp-for="StudentName" class="form-label">Öğrenci Adı</label>
+            <input asp-for="StudentName" class="form-control" />
+            <span asp-validation-for="StudentName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StudentNumber" class="form-label">Öğrenci Numarası</label>
+            <input asp-for="StudentNumber" class="form-control" />
+            <span asp-validation-for="StudentNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">E-posta</label>
+            <input asp-for="Email" type="email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SelectedCourseId" class="form-label">Ders Seçimi</label>
+            <select asp-for="SelectedCourseId" class="form-select">
+                <option value="">-- Lütfen Bir Ders Seçiniz --</option>
+                @foreach (var course in ViewBag.Courses)
+                {
+                    <option value="@course.CourseId">@course.CourseName - @course.Instructor</option>
+                }
+            </select>
+            <span asp-validation-for="SelectedCourseId" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Kayıt Ol</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

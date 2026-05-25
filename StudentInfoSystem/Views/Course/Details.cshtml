@@ -1,0 +1,68 @@
+@model StudentInfoSystem.Models.Course
+<h2>Course Details</h2>
+<hr />
+
+<div class="container">
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Course Name:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.CourseName
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Instructor Name:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.InstructorName
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <strong>Credit:</strong>
+        </div>
+        <div class="col-md-9">
+            @Model.Credit
+        </div>
+    </div>
+</div>
+
+<hr />
+<h3>Enrolled Students</h3>
+
+@if (Model.Enrollments != null && Model.Enrollments.Count > 0)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Student Number</th>
+                <th>Full Name</th>
+                <th>Department</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var enrollment in Model.Enrollments)
+            {
+                <tr>
+                    <td>@enrollment.Student?.StudentNumber</td>
+                    <td>@enrollment.Student?.FullName</td>
+                    <td>@enrollment.Student?.Department</td>
+                    <td>@enrollment.Grade</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No students enrolled in this course.</p>
+}
+
+<br />
+<a asp-controller="Course" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-controller="Course" asp-action="Index" class="btn btn-danger">Back</a>

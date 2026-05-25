@@ -1,0 +1,64 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model StudentInfoSystem.Models.Enrollment
+
+<h2>Add New Enrollment</h2>
+<hr />
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <strong>❌ Validation Errors:</strong>
+        <ul>
+            @foreach (var modelState in ViewData.ModelState.Values)
+            {
+                @foreach (var error in modelState.Errors)
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            }
+        </ul>
+    </div>
+}
+
+<form asp-controller="Enrollment" asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="StudentId"><strong>Student:</strong></label>
+        <select asp-for="StudentId" class="form-control @(ViewData.ModelState["StudentId"]?.ValidationState == Microsoft.AspNetCore.Mvc.ModelBinding.ModelValidationState.Invalid ? "is-invalid" : "")">
+            <option value="">-- Select a Student --</option>
+            @if (ViewBag.Students != null)
+            {
+                @foreach (var student in ViewBag.Students)
+                {
+                    <option value="@student.Value">@student.Text</option>
+                }
+            }
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+    <br>
+    <div class="form-group">
+        <label asp-for="CourseId"><strong>Course:</strong></label>
+        <select asp-for="CourseId" class="form-control @(ViewData.ModelState["CourseId"]?.ValidationState == Microsoft.AspNetCore.Mvc.ModelBinding.ModelValidationState.Invalid ? "is-invalid" : "")">
+            <option value="">-- Select a Course --</option>
+            @if (ViewBag.Courses != null)
+            {
+                @foreach (var course in ViewBag.Courses)
+                {
+                    <option value="@course.Value">@course.Text</option>
+                }
+            }
+        </select>
+        <span asp-validation-for="CourseId" class="text-danger"></span>
+    </div>
+    <br>
+    <div class="form-group">
+        <label asp-for="Grade"><strong>Grade:</strong></label>
+        <input asp-for="Grade" class="form-control" placeholder="e.g., A, B+, C" />
+        <span asp-validation-for="Grade" class="text-danger"></span>
+    </div>
+    <br><br>
+    <button type="submit" class="btn btn-primary">✅ Add Enrollment</button>
+
+</form>
+<br><br>
+<a asp-controller="Enrollment" asp-action="Index" class="btn btn-danger">Back</a>

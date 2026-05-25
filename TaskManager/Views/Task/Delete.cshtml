@@ -1,0 +1,10 @@
+@model TaskManager.Models.TaskItem 
+
+<h1>Silmek istediğinize emin misiniz?</h1>
+<p>@Model.Title</p>
+
+<form asp-controller="Task" asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name = "Id" value="@Model.Id"/>
+    <button type="submit">Yes, Delete</button>
+    <a asp-controller="Task" asp-action="Index">Back to List</a>
+</form>

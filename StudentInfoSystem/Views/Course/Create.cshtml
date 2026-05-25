@@ -1,0 +1,26 @@
+@model StudentInfoSystem.Models.Course  
+<h2>Add New Course</h2>
+
+<form asp-controller="Course" asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="CourseName"> Course Name :</label>
+        <input asp-for="CourseName" class="form-control" />
+    </div>
+    <br>
+    <div class="form-group">
+        <label asp-for="Credit"> Credits :</label>
+        <input asp-for="Credit" class="form-control" />
+    </div>
+    <br>
+    <div class="form-group">
+        <label asp-for="InstructorName"> Instructor Name :</label>
+        <input asp-for="InstructorName" class="form-control" />
+    </div>
+    
+    <br><br>
+    <button type="submit" class="btn btn-primary">Add Course</button>
+
+    </form>
+    <br><br>
+    <a  asp-controller="Course" asp-action="Index" class="btn btn-danger">back...</a>
+    
